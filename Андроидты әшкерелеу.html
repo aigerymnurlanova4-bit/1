@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Андроидты әшкерелеу</title>
+<meta name="claude:search" content="Қазақ тіліндегі топтық математика ойыны. Төрт шешімнің ішінен андроид әдейі қате шығарғанын табу керек. Сегіз раунд, екі-төрт топ, ұпай кестесі.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1d24;--card:#2b2f3b;--line:#565d73;--ink:#f4f6ff;--eye:#ff4f64;--ok:#5ee0a0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 Rubik,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px;text-align:center}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}h1{font-size:clamp(24px,7vw,42px)}
+#eyes{display:flex;justify-content:center;gap:28px}#eyes i{width:44px;height:14px;border-radius:9px;background:var(--eye);box-shadow:0 0 22px var(--eye)}
+button{font:600 19px Rubik,system-ui,sans-serif;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ok)}
+#opts{display:grid;gap:10px}#opts .bad{border-color:var(--eye);background:#5a2532}#opts .good{border-color:var(--ok)}
+#teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:16px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div id="eyes"><i></i><i></i></div>
+<h1>Андроидты әшкерелеу</h1>
+<p>Төрт шешімнің біреуін андроид әдейі бұрмалаған. Топпен ақылдасып, қатесін табыңдар және дәлелдеңдер.</p>
+<h2 id="name"></h2><div id="opts"></div>
+<p id="why" role="status"></p><button id="next" hidden>Келесі раунд</button>
+<p>Дұрыс тапқан топқа +1, дәлелдесе тағы +1 (топты басыңдар):</p>
+<div id="teams"></div>
+</main>
+<script>
+const R=[
+["Логарифм",["log₂8 = 3","lg 100 = 2","log₃3 = 1","log₂8 + log₂2 = log₂10"],"Қосынды көбейтіндіге айналады: log₂16 = 4."],
+["Тригонометрия",["sin30° = 1/2","cos60° = 1/2","tg45° = 1","sin²x + cos²x = 2"],"Негізгі тепе-теңдік бойынша қосынды 1-ге тең."],
+["Мәтін есеп",["50-дің 20%-ы 10-ға тең","60 км/сағ жылдамдықпен 3 сағатта 180 км жүреді","3 қалам 150 тг болса, 5 қалам 250 тг","100 тг 10% қымбаттап, 10% арзандаса, 100 тг болады"],"110-ның 10%-ы 11, сондықтан 99 тг болады."],
+["Квадраттық функция",["x² − 4 = 0 түбірлері: −2 және 2","y = x² − 4x төбесінің абсциссасы 2","x² + 2x + 1 = 0 дискриминанты 0","y = −x² + 3 функциясының ең кіші мәні 3"],"Тармақтары төмен қараған, сондықтан 3 ең үлкен мәні."],
+["Комплекс сандар",["i² = −1","(2 + i) + (1 + i) = 3 + 2i","|6 + 8i| = 10","(1 + i)² = 2"],"(1 + i)² = 1 + 2i + i² = 2i."],
+["Масштаб",["1:1000, картада 5 см = 50 м","1:100 000, картада 1 см = 1 км","1:500 000, картада 4 см = 20 км","1:10 000, картада 3 см = 3 км"],"30 000 см = 300 м."],
+["Пропорция",["2 : 4 = 5 : 10","x : 5 = 4 : 10 болса, x = 2","3/4 = 9/12","2 : 3 = 4 : 9"],"2 · 9 = 18, ал 3 · 4 = 12."],
+["Бөлшек",["1/2 + 1/3 = 5/6","3/4 · 2/3 = 1/2","1/2 : 1/4 = 2","2/5 + 1/5 = 3/10"],"Бөлімдері бірдей болса, бөлім қосылмайды: 3/5."]];
+const $=id=>document.getElementById(id);let r=0,done=false;
+function btn(text,fn,parent){const b=document.createElement("button");b.textContent=text;b.onclick=fn;$(parent).append(b);return b}
+function draw(){
+ done=false;$("opts").innerHTML="";$("why").textContent="";$("next").hidden=true;
+ $("name").textContent=(r+1)+"/8. "+R[r][0];
+ const list=R[r][1].map((t,i)=>[t,i===3]).sort(()=>Math.random()-.5);
+ list.forEach(([t,wrong])=>{const b=btn(t,()=>{
+  if(done)return;
+  if(!wrong){b.className="good";$("why").textContent="Бұл шешім дұрыс. Андроид басқа жерде!";return}
+  done=true;b.className="bad";$("why").textContent="Андроид әшкереленді! "+R[r][2];$("next").hidden=false;
+  $("next").textContent=r<7?"Келесі раунд":"Қайта бастау";
+ },"opts")});
+}
+$("next").onclick=()=>{r=(r+1)%8;draw()};
+["Марс","Юпитер","Сатурн","Нептун"].forEach(n=>{let s=0;const b=btn(n+": 0",()=>b.textContent=n+": "+ ++s,"teams")});
+draw();
+</script></body></html>
